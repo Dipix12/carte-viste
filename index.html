@@ -175,6 +175,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 14px 16px;
       border-radius: 14px;
       background: var(--card-2);
@@ -188,6 +189,7 @@
     .link-item span.tag {
       font-size: 12px;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .footer {
@@ -209,8 +211,8 @@
       </p>
 
       <div class="actions-row">
-        <a class="btn btn-primary" href="tel:TON_NUMERO">Appeler</a>
-        <a class="btn" href="https://wa.me/TON_NUMERO_INTERNATIONAL" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-primary" href="tel:0639653653">Appeler (06 39...)</a>
+        <a class="btn" href="https://wa.me/262639653653" target="_blank" rel="noopener">WhatsApp</a>
       </div>
 
       <button class="btn btn-full" onclick="downloadVCard()">
@@ -220,7 +222,7 @@
 
     <div class="tabs">
       <button class="tab-btn pro active" id="btn-pro" onclick="switchTab('pro')">
-        Pro &amp; BTP
+        Pro, BTP &amp; Indépendant
       </button>
       <button class="tab-btn art" id="btn-art" onclick="switchTab('art')">
         Black dipix (Musique)
@@ -228,14 +230,22 @@
     </div>
 
     <section class="panel active" id="panel-pro">
-      <h2>BTP &amp; Activité Indépendante</h2>
+      <h2>Pro, BTP &amp; Activité Indépendante</h2>
       <p>
         Organisation et suivi de chantier gros œuvre, préparation terrain, coordination d'équipe et prestations locales à Mayotte.
       </p>
       <div class="link-list">
-        <a class="link-item" href="mailto:TON_EMAIL">
-          <span>Envoyer un email</span>
-          <span class="tag">Direct</span>
+        <a class="link-item" href="mailto:assistant.messages.mayotte@gmail.com">
+          <span>Mail Pro &amp; BTP</span>
+          <span class="tag">assistant.messages.mayotte@...</span>
+        </a>
+        <a class="link-item" href="mailto:securiteprotectionetefficacite@gmail.com">
+          <span>Mail Activité indépendante</span>
+          <span class="tag">securiteprotectionetefficacite@...</span>
+        </a>
+        <a class="link-item" href="tel:0269604065">
+          <span>Téléphone fixe</span>
+          <span class="tag">02 69 60 40 65</span>
         </a>
         <a class="link-item" href="LIEN_LINKEDIN" target="_blank" rel="noopener">
           <span>Profil LinkedIn</span>
@@ -254,6 +264,10 @@
         Titres originaux en français et Shimaore, productions, collaborations et sorties musicales.
       </p>
       <div class="link-list">
+        <a class="link-item" href="mailto:biga9761011@gmail.com">
+          <span>Mail Artiste / Créatif</span>
+          <span class="tag">biga9761011@gmail.com</span>
+        </a>
         <a class="link-item" href="LIEN_YOUTUBE" target="_blank" rel="noopener">
           <span>YouTube / Clips &amp; Sons</span>
           <span class="tag">Écouter</span>
@@ -262,7 +276,7 @@
           <span>Instagram / TikTok</span>
           <span class="tag">Actus</span>
         </a>
-        <a class="link-item" href="https://wa.me/TON_NUMERO_INTERNATIONAL?text=Bonjour%20Black%20dipix%2C%20contact%20musique%20%2F%20collab" target="_blank" rel="noopener">
+        <a class="link-item" href="https://wa.me/262639653653?text=Bonjour%20Black%20dipix%2C%20contact%20musique%20%2F%20collab" target="_blank" rel="noopener">
           <span>Booking &amp; Collabs (WhatsApp)</span>
           <span class="tag">Studio</span>
         </a>
@@ -302,8 +316,11 @@
         "FN:Issouf Said Ali (Black dipix)",
         "ORG:Activité indépendante / BTP",
         "TITLE:Chef de chantier gros œuvre",
-        "TEL;TYPE=CELL:TON_NUMERO",
-        "EMAIL:TON_EMAIL",
+        "TEL;TYPE=CELL:0639653653",
+        "TEL;TYPE=WORK:0269604065",
+        "EMAIL;TYPE=WORK:assistant.messages.mayotte@gmail.com",
+        "EMAIL;TYPE=OTHER:securiteprotectionetefficacite@gmail.com",
+        "EMAIL;TYPE=HOME:biga9761011@gmail.com",
         "ADR;TYPE=WORK:;;Mamoudzou;Mayotte;;;France",
         "END:VCARD"
       ].join("\n");
