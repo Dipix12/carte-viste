@@ -3,338 +3,172 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Issouf Said Ali | Black dipix — Carte Numérique</title>
+  <title>Issouf Said Ali • Black dipix — Carte de visite</title>
   <style>
     :root {
-      --bg: #0d0f12;
-      --card: #161a20;
-      --card-2: #1d222b;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent-pro: #f59e0b;
-      --accent-art: #ef4444;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #0d0d0f;
+      --card: #17171b;
+      --card-2: #202026;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #f59e0b;
+      --accent-2: #ea580c;
+      --border: rgba(255, 255, 255, 0.1);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top, #1b212c 0%, var(--bg) 65%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f1912 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 24px 16px 48px;
     }
-
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px 20px;
       text-align: center;
-      margin-bottom: 16px;
     }
-
     .badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--accent-pro);
       margin-bottom: 12px;
     }
-
     h1 {
       font-size: 24px;
       font-weight: 800;
-      margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
-
-    .subtitle {
+    .sub {
       color: var(--muted);
       font-size: 14px;
+      margin-top: 6px;
       line-height: 1.45;
-      margin-bottom: 18px;
     }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent-pro);
-      color: #111;
-      border: none;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--card);
-      padding: 6px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 10px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active.pro {
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--accent-pro);
-    }
-
-    .tab-btn.active.art {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-    }
-
-    .panel {
-      display: none;
+    .section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .panel h2 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .panel p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .link-list {
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-
-    .link-item {
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 4px;
+    }
+    .btn {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      justify-content: space-between;
       text-decoration: none;
       color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 14px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 15px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
-
-    .link-item span.tag {
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: #272730;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0d0d0f;
+      border: none;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      border: none;
+    }
+    .tag {
       font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
+      opacity: 0.8;
+      font-weight: 500;
     }
-
-    .footer {
+    footer {
       text-align: center;
       color: var(--muted);
       font-size: 12px;
-      margin-top: 20px;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <div class="badge">MAMOUDZOU • MAYOTTE</div>
+  <main class="container">
+    <header class="hero">
+      <div class="badge">Mamoudzou • Mayotte</div>
       <h1>Issouf Said Ali</h1>
-      <p class="subtitle">
-        Chef de chantier gros œuvre &amp; Activité indépendante<br />
-        Aussi connu en musique sous <strong>Black dipix</strong>
-      </p>
+      <p class="sub">Chef de chantier BTP • Indépendant<br />Artiste &amp; Créateur • <strong>Black dipix</strong></p>
+    </header>
 
-      <div class="actions-row">
-        <a class="btn btn-primary" href="tel:0639653653">Appeler (06 39...)</a>
-        <a class="btn" href="https://wa.me/262639653653" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-
-      <button class="btn btn-full" onclick="downloadVCard()">
-        Enregistrer le contact (.vcf)
-      </button>
+    <section class="section">
+      <div class="section-title">Contact Direct</div>
+      <a class="btn btn-primary" href="https://wa.me/262639653653?text=Bonjour%20Issouf%2C%20j%27ai%20vu%20votre%20carte%20de%20visite." target="_blank" rel="noopener">
+        <span>WhatsApp</span>
+        <span class="tag">Message direct →</span>
+      </a>
     </section>
 
-    <div class="tabs">
-      <button class="tab-btn pro active" id="btn-pro" onclick="switchTab('pro')">
-        Pro, BTP &amp; Indépendant
-      </button>
-      <button class="tab-btn art" id="btn-art" onclick="switchTab('art')">
-        Black dipix (Musique)
-      </button>
-    </div>
+    <section class="section">
+      <div class="section-title">Musique &amp; Réseaux — Black dipix</div>
 
-    <section class="panel active" id="panel-pro">
-      <h2>Pro, BTP &amp; Activité Indépendante</h2>
-      <p>
-        Organisation et suivi de chantier gros œuvre, préparation terrain, coordination d'équipe et prestations locales à Mayotte.
-      </p>
-      <div class="link-list">
-        <a class="link-item" href="mailto:assistant.messages.mayotte@gmail.com">
-          <span>Mail Pro &amp; BTP</span>
-          <span class="tag">assistant.messages.mayotte@...</span>
-        </a>
-        <a class="link-item" href="mailto:securiteprotectionetefficacite@gmail.com">
-          <span>Mail Activité indépendante</span>
-          <span class="tag">securiteprotectionetefficacite@...</span>
-        </a>
-        <a class="link-item" href="tel:0269604065">
-          <span>Téléphone fixe</span>
-          <span class="tag">02 69 60 40 65</span>
-        </a>
-        <a class="link-item" href="LIEN_LINKEDIN" target="_blank" rel="noopener">
-          <span>Profil LinkedIn</span>
-          <span class="tag">Réseau pro</span>
-        </a>
-        <a class="link-item" href="LIEN_PORTFOLIO_OU_CV" target="_blank" rel="noopener">
-          <span>Parcours / Réalisations</span>
-          <span class="tag">Infos</span>
-        </a>
-      </div>
+      <a class="btn" href="https://youtube.com/@blackdipix?si=D1du89JHsYcBnRHI" target="_blank" rel="noopener">
+        <span>YouTube</span>
+        <span class="tag">Clips &amp; sons →</span>
+      </a>
+
+      <a class="btn" href="https://open.spotify.com/user/31sd26tj5g3nfzxkcnk6hokxw2ry?si=RmP202rSSPqUVbkDryRngQ&utm_source=copy-link" target="_blank" rel="noopener">
+        <span>Spotify</span>
+        <span class="tag">Écouter →</span>
+      </a>
+
+      <!-- Remplace les liens ci-dessous dès que tu les as sous la main -->
+      <a class="btn" href="https://soundcloud.com/TON_PROFIL_SOUNDCLOUD" target="_blank" rel="noopener">
+        <span>SoundCloud</span>
+        <span class="tag">Tracks &amp; demos →</span>
+      </a>
+
+      <a class="btn" href="https://www.tiktok.com/@TON_COMPTE_TIKTOK" target="_blank" rel="noopener">
+        <span>TikTok</span>
+        <span class="tag">Vidéos →</span>
+      </a>
+
+      <a class="btn" href="https://www.instagram.com/TON_COMPTE_INSTAGRAM" target="_blank" rel="noopener">
+        <span>Instagram</span>
+        <span class="tag">Actus &amp; visuels →</span>
+      </a>
     </section>
 
-    <section class="panel" id="panel-art">
-      <h2>Black dipix — Rap &amp; Shatta</h2>
-      <p>
-        Titres originaux en français et Shimaore, productions, collaborations et sorties musicales.
-      </p>
-      <div class="link-list">
-        <a class="link-item" href="mailto:biga9761011@gmail.com">
-          <span>Mail Artiste / Créatif</span>
-          <span class="tag">biga9761011@gmail.com</span>
-        </a>
-        <a class="link-item" href="LIEN_YOUTUBE" target="_blank" rel="noopener">
-          <span>YouTube / Clips &amp; Sons</span>
-          <span class="tag">Écouter</span>
-        </a>
-        <a class="link-item" href="LIEN_INSTAGRAM_OU_TIKTOK" target="_blank" rel="noopener">
-          <span>Instagram / TikTok</span>
-          <span class="tag">Actus</span>
-        </a>
-        <a class="link-item" href="https://wa.me/262639653653?text=Bonjour%20Black%20dipix%2C%20contact%20musique%20%2F%20collab" target="_blank" rel="noopener">
-          <span>Booking &amp; Collabs (WhatsApp)</span>
-          <span class="tag">Studio</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="footer">
-      Carte numérique • Mis à jour en 2026
-    </div>
-  </div>
-
-  <script>
-    function switchTab(mode) {
-      const btnPro = document.getElementById("btn-pro");
-      const btnArt = document.getElementById("btn-art");
-      const panelPro = document.getElementById("panel-pro");
-      const panelArt = document.getElementById("panel-art");
-
-      if (mode === "pro") {
-        btnPro.classList.add("active");
-        btnArt.classList.remove("active");
-        panelPro.classList.add("active");
-        panelArt.classList.remove("active");
-      } else {
-        btnArt.classList.add("active");
-        btnPro.classList.remove("active");
-        panelArt.classList.add("active");
-        panelPro.classList.remove("active");
-      }
-    }
-
-    function downloadVCard() {
-      const vcard = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        "N:Said Ali;Issouf;;; ",
-        "FN:Issouf Said Ali (Black dipix)",
-        "ORG:Activité indépendante / BTP",
-        "TITLE:Chef de chantier gros œuvre",
-        "TEL;TYPE=CELL:0639653653",
-        "TEL;TYPE=WORK:0269604065",
-        "EMAIL;TYPE=WORK:assistant.messages.mayotte@gmail.com",
-        "EMAIL;TYPE=OTHER:securiteprotectionetefficacite@gmail.com",
-        "EMAIL;TYPE=HOME:biga9761011@gmail.com",
-        "ADR;TYPE=WORK:;;Mamoudzou;Mayotte;;;France",
-        "END:VCARD"
-      ].join("\n");
-
-      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Issouf_Said_Ali.vcf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-  </script>
+    <footer>
+      Issouf Said Ali / Black dipix • carte-viste
+    </footer>
+  </main>
 </body>
 </html>
