@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issouf Said Ali | Black dipix — Carte Numérique</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card: #161a20;
+      --card-2: #1d222b;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent-pro: #f59e0b;
+      --accent-art: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b212c 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-pro);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-pro);
+      color: #111;
+      border: none;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active.pro {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--accent-pro);
+    }
+
+    .tab-btn.active.art {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .link-item span.tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">MAMOUDZOU • MAYOTTE</div>
+      <h1>Issouf Said Ali</h1>
+      <p class="subtitle">
+        Chef de chantier gros œuvre &amp; Activité indépendante<br />
+        Aussi connu en musique sous <strong>Black dipix</strong>
+      </p>
+
+      <div class="actions-row">
+        <a class="btn btn-primary" href="tel:TON_NUMERO">Appeler</a>
+        <a class="btn" href="https://wa.me/TON_NUMERO_INTERNATIONAL" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+
+      <button class="btn btn-full" onclick="downloadVCard()">
+        Enregistrer le contact (.vcf)
+      </button>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn pro active" id="btn-pro" onclick="switchTab('pro')">
+        Pro &amp; BTP
+      </button>
+      <button class="tab-btn art" id="btn-art" onclick="switchTab('art')">
+        Black dipix (Musique)
+      </button>
+    </div>
+
+    <section class="panel active" id="panel-pro">
+      <h2>BTP &amp; Activité Indépendante</h2>
+      <p>
+        Organisation et suivi de chantier gros œuvre, préparation terrain, coordination d'équipe et prestations locales à Mayotte.
+      </p>
+      <div class="link-list">
+        <a class="link-item" href="mailto:TON_EMAIL">
+          <span>Envoyer un email</span>
+          <span class="tag">Direct</span>
+        </a>
+        <a class="link-item" href="LIEN_LINKEDIN" target="_blank" rel="noopener">
+          <span>Profil LinkedIn</span>
+          <span class="tag">Réseau pro</span>
+        </a>
+        <a class="link-item" href="LIEN_PORTFOLIO_OU_CV" target="_blank" rel="noopener">
+          <span>Parcours / Réalisations</span>
+          <span class="tag">Infos</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-art">
+      <h2>Black dipix — Rap &amp; Shatta</h2>
+      <p>
+        Titres originaux en français et Shimaore, productions, collaborations et sorties musicales.
+      </p>
+      <div class="link-list">
+        <a class="link-item" href="LIEN_YOUTUBE" target="_blank" rel="noopener">
+          <span>YouTube / Clips &amp; Sons</span>
+          <span class="tag">Écouter</span>
+        </a>
+        <a class="link-item" href="LIEN_INSTAGRAM_OU_TIKTOK" target="_blank" rel="noopener">
+          <span>Instagram / TikTok</span>
+          <span class="tag">Actus</span>
+        </a>
+        <a class="link-item" href="https://wa.me/TON_NUMERO_INTERNATIONAL?text=Bonjour%20Black%20dipix%2C%20contact%20musique%20%2F%20collab" target="_blank" rel="noopener">
+          <span>Booking &amp; Collabs (WhatsApp)</span>
+          <span class="tag">Studio</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="footer">
+      Carte numérique • Mis à jour en 2026
+    </div>
+  </div>
+
+  <script>
+    function switchTab(mode) {
+      const btnPro = document.getElementById("btn-pro");
+      const btnArt = document.getElementById("btn-art");
+      const panelPro = document.getElementById("panel-pro");
+      const panelArt = document.getElementById("panel-art");
+
+      if (mode === "pro") {
+        btnPro.classList.add("active");
+        btnArt.classList.remove("active");
+        panelPro.classList.add("active");
+        panelArt.classList.remove("active");
+      } else {
+        btnArt.classList.add("active");
+        btnPro.classList.remove("active");
+        panelArt.classList.add("active");
+        panelPro.classList.remove("active");
+      }
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Said Ali;Issouf;;; ",
+        "FN:Issouf Said Ali (Black dipix)",
+        "ORG:Activité indépendante / BTP",
+        "TITLE:Chef de chantier gros œuvre",
+        "TEL;TYPE=CELL:TON_NUMERO",
+        "EMAIL:TON_EMAIL",
+        "ADR;TYPE=WORK:;;Mamoudzou;Mayotte;;;France",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Issouf_Said_Ali.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
